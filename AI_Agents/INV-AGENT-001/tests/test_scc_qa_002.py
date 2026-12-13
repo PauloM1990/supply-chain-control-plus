@@ -13,8 +13,9 @@ import pytest
 from agents.inventory_agent.agent import InventoryAgent
 from agents.inventory_agent.contracts import ExecutionReport
 from agents.inventory_agent.excel_adapter import read_approved_sources
-from agents.inventory_agent.history import load_report, verify_history
+from agents.inventory_agent.history import list_reports, load_report, save_report, verify_history
 from agents.inventory_agent.reconstruction import ReconstructionError, reconstruct_opening_balance
+from agents.inventory_agent.report import build_opening_execution_report
 
 AGENT_DIR = Path(__file__).resolve().parents[1]
 ROOT = AGENT_DIR.parents[1]
@@ -104,6 +105,27 @@ def test_mixed_unit_report_and_engine(two_sources):
     assert ExecutionReport.model_validate_json(report.model_dump_json()) == report
 
 
+@pytest.mark.parametrize("unit,expected", [
+    ("UM-L", {"UM-L": {"physical_quantity": "229.08", "available_quantity": "229.08"}}),
+    (None, {}),
+])
+def test_report_1_1_with_one_unit_or_no_positions(two_sources, unit, expected):
+    agent = InventoryAgent()
+    request = agent.validate_request(two_sources)
+    model, opening = read_approved_sources(MODEL, OPENING)
+    result = reconstruct_opening_balance(model, opening, request.as_of)
+    positions = tuple(row for row in result.positions if row.unit_of_measure_id == unit)
+    result = replace(result, positions=positions, position_count=len(positions))
+
+    report = build_opening_execution_report(request, model, opening, result)
+    metrics = report.metrics.model_dump(mode="json")
+    totals = next(iter(expected.values()), {"physical_quantity": "0", "available_quantity": "0"})
+    assert report.report_version == "1.1"
+    assert metrics["totals_by_unit"] == expected
+    assert metrics["physical_quantity_total"] == totals["physical_quantity"]
+    assert metrics["available_quantity_total"] == totals["available_quantity"]
+
+
 def test_release_has_python_test_workflow():
     workflow = ROOT / ".github/workflows/python-tests.yml"
     text = workflow.read_text()
@@ -140,7 +162,22 @@ def test_version_1_0_history_is_readable_without_rewriting(tmp_path, two_sources
     assert actual.report_version == "1.0"
     assert actual.metrics.totals_by_unit is None
     assert actual.metrics.physical_quantity_total == "2778.97"
-    assert verify_history(tmp_path)[0]["status"] == ("VERIFIED" if wrapped else "LEGACY_UNCHECKSUMMED")
+    current = report.model_copy(update={"execution_id": "SYN-MIGRATION-11"})
+    current_path = save_report(tmp_path, current)
+    assert {item.execution_id: item.report_version for item in list_reports(tmp_path)} == {
+        report.execution_id: "1.0", current.execution_id: "1.1",
+    }
+    statuses = {item["execution_id"]: item["status"] for item in verify_history(tmp_path)}
+    assert statuses == {
+        report.execution_id: "VERIFIED" if wrapped else "LEGACY_UNCHECKSUMMED",
+        current.execution_id: "VERIFIED",
+    }
+    assert dest.read_bytes() == raw
+    altered = json.loads(current_path.read_bytes())
+    altered["report"]["metrics"]["position_count"] += 1
+    current_path.write_text(json.dumps(altered), encoding="utf-8")
+    with pytest.raises(ValueError, match="SHA-256"):
+        load_report(tmp_path, current.execution_id)
     assert dest.read_bytes() == raw
 
 

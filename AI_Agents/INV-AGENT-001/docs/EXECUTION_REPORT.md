@@ -2,6 +2,8 @@
 
 El CLI emite el esquema de reporte 1.1 para saldo de apertura. Los archivos históricos 1.0 siguen siendo legibles.
 
+Consulta la [guía de migración a Supply Chain Control+ 2.0.0](MIGRATION_2_0.md) para actualizar un lector y comprobar la integridad del historial.
+
 ## Cambios del esquema 1.1
 
 - El reporte registra las dos fuentes realmente leídas, maestro y apertura. Vincula el hash a su clave aunque cambie el orden de la solicitud. Las claves publicadas son `DATA_MODEL_V1_5` e `INV_003_V2_2`. Los manifiestos de pruebas y ejecuciones anteriores pueden usar `MODEL`/`OPENING` o `SYN_MODEL`/`SYN_OPENING`. Las fuentes de contexto pueden coexistir en la solicitud. Se rechazan claves duplicadas, roles sin clave y más de una clave para un mismo rol.
