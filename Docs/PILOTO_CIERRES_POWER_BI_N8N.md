@@ -2,7 +2,7 @@
 
 ## Demostración en Power BI
 
-La captura del README corresponde al informe local de prueba. Al abrir la copia pública en Power BI Desktop se observó un error de carga del informe. Su apertura queda pendiente de corrección.
+La captura del README corresponde al informe local de prueba. La copia de demostración incorpora el tema base requerido por el informe. Se verificaron la apertura y el refresco de ambas páginas en Power BI Desktop, con cinco cortes y cuatro transiciones sin diferencias.
 
 Abre [Cierres_Piloto.pbip](../Power_BI/Cierres_Piloto/Cierres_Piloto.pbip) como proyecto en Power BI Desktop y selecciona **Actualizar**. El proyecto contiene dos páginas con datos sintéticos incluidos en el modelo. La consulta [Conciliación de cinco cortes](../Power_BI/Cierres_Piloto/Cierres_Piloto.SemanticModel/DAXQueries/Conciliacion%20de%20cinco%20cortes.dax) comprueba el arrastre por SKU, lote, estado, ubicación y unidad.
 
@@ -38,4 +38,6 @@ Se probaron localmente publicación atómica, preservación del último corte v�
 
 El 7 de diciembre de 2026 se probó en Windows, con pedidos sintéticos y solicitudes HTTP directas al lector local, la actualización del JSON que consume Power BI. Con el archivo abierto, el lector respondió HTTP 503, conservó la última exportación y guardó la revisión pendiente en SQLite. Tras liberar el archivo, el reintento publicó la segunda revisión sin duplicarla. La base quedó con dos revisiones y pasó la comprobación de integridad.
 
-La importación de prueba en n8n agotó el tiempo de espera. Quedan pendientes la ejecución manual desde n8n y el refresco del informe en Power BI Desktop con el JSON recién exportado. La programación del flujo sigue desactivada. Este resultado corresponde al lector local; el código del piloto enlazado arriba conserva su alcance de demostración.
+En una ejecución local posterior pasó el recorrido manual con n8n 2.50.7. Una consulta DAX tras importar el JSON recién exportado confirmó tres revisiones con la misma fecha, número, recuentos y huella que el servicio y SQLite. La programación del flujo sigue desactivada. El ejemplo público enlazado arriba es autónomo y conserva su alcance de demostración.
+
+El ensayo de ajuste de inventario y despacho se documenta en el [piloto supervisado de pedidos e inventario](PILOTO_OPERATIVO_SUPERVISADO.md).
