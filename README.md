@@ -60,6 +60,8 @@ El informe complementario de apertura reconstruye 120 movimientos de 100 SKU y c
 
 **Avances del piloto.** Revisa la demostración de cierres diarios, el historial de pedidos web en Power BI y el flujo manual de n8n. [Ver el piloto y su estado de validación](Docs/PILOTO_CIERRES_POWER_BI_N8N.md).
 
+**Demostración supervisada.** Sigue un ajuste de inventario y un despacho sintético desde Excel hasta el reporte de los agentes y Power BI, con acuse y verificación del reintento. [Ver el recorrido y los resultados](Docs/PILOTO_OPERATIVO_SUPERVISADO.md).
+
 [Ver el diagrama del modelo de datos](Data_Model/02_Entity_Relationship_Diagram.md)
 
 Para actualizar las consultas del informe complementario de apertura en otro equipo, configura las rutas de los Excel indicados en la [guía](Power_BI/README.md).
