@@ -6,6 +6,12 @@ El caso OC-009 muestra cómo usar el stock disponible, las reservas y las fechas
 
 **[Explorar el tablero de seis páginas (ZIP)](Power_BI/Control_Tower_Power_BI.zip)** · **[Probar la decisión OC-009](AI_Agents/README.md#probar-la-decisión-oc-009)**
 
+## Prueba el piloto en cinco minutos
+
+**[Descargar el ZIP de práctica](https://github.com/PauloM1990/supply-chain-control-plus/raw/refs/heads/main/Releases/Piloto-Supply-Chain-Control-v2.0.0.zip)** · [Ver el recorrido y los resultados](Docs/PILOTO_OPERATIVO_SUPERVISADO.md)
+
+Extrae el ZIP y abre `EMPIEZA-AQUI.md`. Cambia un dato en el Excel sintético, ejecuta `Leer-agentes.cmd` y actualiza Power BI para comprobar el antes y el después. Requiere Windows, Excel y Power BI Desktop, además de Python 3.10 o posterior. La primera ejecución instala una dependencia desde PyPI.
+
 ## Archivos del caso demostrativo
 
 | Qué quieres revisar | Acceso directo |
