@@ -8,7 +8,7 @@
 
 ## 1. Propósito, identidad y alcance
 
-Supply Chain Control+ es un proyecto de arquitectura y transformación de Supply Chain. Smart Nursery Digital Supply Chain es el caso demostrativo utilizado para diseñar y validar la solución en un contexto de vivero y tienda de jardinería.
+Supply Chain Control+ es un proyecto de arquitectura y transformación de la cadena de suministro para Rincón Verde. Smart Nursery Digital Supply Chain es el caso demostrativo utilizado para diseñar y validar la solución en un contexto de vivero y tienda de jardinería.
 
 El proyecto integra seis pilares:
 1. Data Architecture & Business Logic.
